@@ -42,7 +42,7 @@ The F@st 5566 default config file requires at most two mods for SSH access. Firs
 		<RemoteAccess uid="1" Service="SSH">
 			<Enabled>true</Enabled>
 			<WiFiRestriction>ACCESS_DISABLE</WiFiRestriction>
-			<LANRestriction>ACCESS_DISABLE</LANRestriction>
+			<LANRestriction>ACCESS_ENABLE_ALL</LANRestriction>
 			<WANRestriction>ACCESS_DISABLE</WANRestriction>
 			<MNGRestriction>ACCESS_DISABLE</MNGRestriction>
 		</RemoteAccess>
