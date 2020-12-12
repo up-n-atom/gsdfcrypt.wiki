@@ -24,7 +24,7 @@ The F@st 5566 default config file requires at most two mods for SSH access. Firs
 ### Change Password
 ```diff
 -    <Password>77c1fdd80c91593ff851e71ae3865fcb</Password>
--    <ClearTextPassword>root</ClearTextPassword>
+-    <ClearTextPassword>acs</ClearTextPassword>
 +    <Password>23ad9f045f82882f8074fdbac56dfd63</Password>
 +    <ClearTextPassword>bellboy</ClearTextPassword>
 ```
