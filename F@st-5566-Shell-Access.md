@@ -23,10 +23,31 @@ The F@st 5566 default config file requires at most two mods for SSH access. Firs
 ```
 ### Change Password
 ```diff
--    <Password>77c1fdd80c91593ff851e71ae3865fcb</Password>
--    <ClearTextPassword>acs</ClearTextPassword>
-+    <Password>23ad9f045f82882f8074fdbac56dfd63</Password>
-+    <ClearTextPassword>bellboy</ClearTextPassword>
+<User uid="5">
+	<Enable>true</Enable>
+	<Login>root</Login>
+-	<Password>77c1fdd80c91593ff851e71ae3865fcb</Password>
++	<Password>63a9f0ea7bb98050796b649e85481845</Password>
+	<Language>en</Language>
+	<Profiles element-count="2" new-id="3">
+		<Profile uid="1">
+			<Name>customer-admin</Name>
+		</Profile>
+		<Profile uid="2">
+			<Name>any-external</Name>
+		</Profile>
+	</Profiles>
+	<LocalAccess />
+	<RemoteAccesses element-count="1" new-id="2">
+		<RemoteAccess uid="1" Service="SSH">
+			<Enabled>true</Enabled>
+			<WiFiRestriction>ACCESS_DISABLE</WiFiRestriction>
+			<LANRestriction>ACCESS_DISABLE</LANRestriction>
+			<WANRestriction>ACCESS_DISABLE</WANRestriction>
+			<MNGRestriction>ACCESS_DISABLE</MNGRestriction>
+		</RemoteAccess>
+	</RemoteAccesses>
+</User>
 ```
 
 ## Restore Config
