@@ -13,7 +13,7 @@ The F@st 5566 default config file requires at most two mods for SSH access. Firs
 -    <LANRestriction>ACCESS_DISABLE</LANRestriction>
 +    <LANRestriction>ACCESS_ENABLE_ALL</LANRestriction>
 ```
-### Change Admin Password
+### Change Password
 ```diff
 -    <Password>21232f297a57a5a743894a0e4a801fc3</Password>
 -    <ClearTextPassword>admin</ClearTextPassword>
