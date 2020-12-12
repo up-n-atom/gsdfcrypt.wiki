@@ -8,7 +8,7 @@
 
 ## Config Mods
 The F@st 5566 default config file requires at most two mods for SSH access. First, enable SSH access on the LAN interface for the _admin_ user account. Second, optionally change the _admin_ user account MD5/plaintext password.
-### Enable SSH Permissions
+### Enable SSH
 ```diff
 -    <LANRestriction>ACCESS_DISABLE</LANRestriction>
 +    <LANRestriction>ACCESS_ENABLE_ALL</LANRestriction>
