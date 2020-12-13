@@ -27,7 +27,7 @@ Enable SSH access on the LAN interface.
 Using the web UI, restore the config with [bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg); When asked for a password, enter: `admin`.
 
 ## SSH
-> SSH will use the root password stored in /etc/passwd
+> SSH will use the root password stored in /etc/passwd for 1st access.
 ```
 sshpass -p 'root' ssh root@192.168.2.1
 ```
