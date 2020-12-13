@@ -100,10 +100,6 @@ root@mynetwork:~# rm -f /tmp/pp
 ```console
 root@mynetwork:~# xmo-client -x restore-partial
 ```
-or
-```console
-root@mynetwork:~# touch /opt/conf/conf_erased
-```
 ## Backup Gen Config
 ```console
 upnatom@belfast:~$ scp root@192.168.2.1:/opt/conf/backup-cfg.xml.stable ~/
