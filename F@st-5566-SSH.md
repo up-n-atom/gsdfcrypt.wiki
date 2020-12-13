@@ -105,7 +105,7 @@ touch /opt/conf/conf_erased
 ```
 scp root@192.168.2.1:/opt/conf/backup-cfg.xml.stable ~/
 ```
-### Convert to restore config
+### Create restore config
 ```
 gsdfcrypt -c -p <adminpassword> ~/backup-cfg.xml.stable ~/backup-cfg.cfg
 ```
