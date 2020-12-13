@@ -89,10 +89,9 @@ It's imperative to retrieve the root password prior to [factory reset](#factory-
 ```console
 root@mynetwork:~# get_pp all
 ```
-Optionally, modify the root password.
+Optionally, modify the root password to root
 ```console
-root@mynetwork:~# get_pp all > /tmp/pp
-root@mynetwork:~# vi /tmp/pp
+root@mynetwork:~# get_pp all | sed "/VENDOR_INFO1=/c\VENDOR_INFO1=root" > /tmp/pp
 root@mynetwork:~# write_pp.sh /tmp/pp
 ```
 ### Factory Reset
