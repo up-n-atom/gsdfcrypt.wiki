@@ -1,0 +1,99 @@
+# F@st 5566 SSH
+
+> Prior to performing any of the following instructions, back-up your config.
+
+## Files
+* [bellyflop.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.xml) maintains the mods necessary to enable _admin_ and _root_ SSH access.
+* [bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg) is the encoded and compressed version of [bellyflop.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.xml) for the purpose of config restoration via the F@st 5566 web UI.
+
+## Config Mods
+The F@st 5566 default config file requires a single mod to the _root_ and/or _admin_ user accounts for SSH access.
+### Enable SSH
+Enable SSH access on the LAN interface.
+```diff
+<RemoteAccesses element-count="1" new-id="2">
+	<RemoteAccess uid="1" Service="SSH">
+		<Enabled>true</Enabled>
+		<WiFiRestriction>ACCESS_DISABLE</WiFiRestriction>
+-		<LANRestriction>ACCESS_DISABLE</LANRestriction>
++		<LANRestriction>ACCESS_ENABLE_ALL</LANRestriction>
+		<WANRestriction>ACCESS_DISABLE</WANRestriction>
+		<MNGRestriction>ACCESS_DISABLE</MNGRestriction>
+	</RemoteAccess>
+</RemoteAccesses>
+```
+
+## Restore Config
+Using the web UI, restore the config with [bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg); When asked for a password, enter: `admin`.
+
+## SSH
+> SSH will use the root password stored in /etc/passwd
+```
+sshpass -p 'root' ssh root@192.168.2.1
+```
+
+## Permanent SSH
+[bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg) exploits the _start_ config or `/opt/squashfs/etc/start-cfg.xml` to gain SSH access via restore, and in doing so, overwrites vital config options generated from the **p**ermanent **p**arameters.
+
+To keep SSH enabled but also the generated options, we must exploit the restore script.
+
+### Copy
+Copy all the required files from the read-only fs over to the overlay fs.
+```
+cp /opt/squashfs/etc/start-cfg.xml* /opt/filesystem1/rootfs/etc/
+cp /opt/squashfs/etc/init.d/check_restore_default /opt/filesystem1/rootfs/etc/init.d/
+```
+### Modify
+Re-enable SSH for _root_ and _admin_ user accounts in `/opt/filesystem1/rootfs/etc/start-cfg.xml`
+```diff
+--- /opt/squashfs/etc/start-cfg.xml
++++ /opt/filesystem1/rootfs/etc/start-cfg.xml
+@@ -7271,7 +7271,7 @@
+               <WiFiRestriction>ACCESS_DISABLE_NO_SECURITY</WiFiRestriction>
+               <WANRestriction>ACCESS_DISABLE</WANRestriction>
+               <MNGRestriction>ACCESS_DISABLE</MNGRestriction>
+-              <LANRestriction>ACCESS_DISABLE</LANRestriction>
++              <LANRestriction>ACCESS_ENABLE_ALL</LANRestriction>
+             </RemoteAccess>
+             <RemoteAccess uid="2" Service="HTTP">
+               <Enabled>true</Enabled>
+@@ -7321,7 +7321,7 @@
+                             <!--<Enabled/>-->
+                             <Enabled>true</Enabled>
+                             <WiFiRestriction>ACCESS_DISABLE</WiFiRestriction>
+-                             <LANRestriction>ACCESS_DISABLE</LANRestriction>
++                             <LANRestriction>ACCESS_ENABLE_ALL</LANRestriction>
+                             <WANRestriction>ACCESS_DISABLE</WANRestriction>
+               <MNGRestriction>ACCESS_DISABLE</MNGRestriction>
+                            </RemoteAccess>
+```
+Prevent `/opt/filesystem1/rootfs/etc/init.d/check_restore_default` from removing `/opt/filesystem1/rootfs/etc/start-cfg.xml*` files
+```diff
+--- /opt/squashfs/etc/init.d/check_restore_default
++++ /opt/filesystem1/rootfs/etc/init.d/check_restore_default
+@@ -18,7 +18,7 @@
+
+        if [ -f $SYSCONF_DIR/conf_erased ]; then
+         rm -fr $SYSCONF_DIR/* 2> /dev/null
+-        find /opt/filesystem2/rootfs -type f | xargs rm -f
++        find /opt/filesystem2/rootfs -type f | grep -vF "/etc/start-cfg.xml" | xargs rm -f
+         find /opt/filesystem2/rootfs -type l | xargs rm -f
+ # to be used by mgmt-smu and removed
+                  touch /opt/filesystem1/rstdone
+```
+### Dump **P**ermanent **P**arameters
+It's imperative to retrieve the root password prior to [factory reset](#factory-reset) from the **p**ermanent **p**arameters. It's stored as clear-text under `VENDOR_INFO1`.
+```
+get_pp all
+```
+Optionally, modify the root password.
+```
+get_pp all > /tmp/pp
+vi /tmp/pp
+/bin/write_pp.sh /tmp/pp
+```
+### Factory Reset
+> It's recommended to use the web UI
+```
+touch /opt/conf/conf_erased
+```
