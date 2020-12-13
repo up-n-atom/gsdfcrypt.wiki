@@ -93,6 +93,7 @@ Optionally, modify the root password to root
 ```console
 root@mynetwork:~# get_pp all | sed "/VENDOR_INFO1=/c\VENDOR_INFO1=root" > /tmp/pp
 root@mynetwork:~# write_pp.sh /tmp/pp
+root@mynetwork:~# rm -f /tmp/pp
 ```
 ### Factory Reset
 > It's recommended to use the web UI
