@@ -95,5 +95,9 @@ vi /tmp/pp
 ### Factory Reset
 > It's recommended to use the web UI
 ```
+xmo-client -x restore-partial
+```
+or
+```
 touch /opt/conf/conf_erased
 ```
