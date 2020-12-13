@@ -106,5 +106,5 @@ upnatom@belfast:~$ scp root@192.168.2.1:/opt/conf/backup-cfg.xml.stable ~/
 ```
 ### Create restore config
 ```console
-upnatom@belfast:~$ gsdfcrypt -c -p <adminpassword> ~/backup-cfg.xml.stable ~/backup-cfg.cfg
+upnatom@belfast:~$ gsdfcrypt -c -p admin ~/backup-cfg.xml.stable ~/backup-cfg.cfg
 ```
