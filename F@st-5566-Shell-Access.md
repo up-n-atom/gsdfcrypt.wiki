@@ -7,7 +7,7 @@
 * [bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg) is the encoded and compressed version of [bellyflop.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.xml) for the purpose of config restoration via the F@st 5566 web UI.
 
 ## Config Mods
-The F@st 5566 default config file requires a single mod to the _root_ user account for SSH access.
+The F@st 5566 default config file requires a single mod to the _root_ and/or _admin_ user accounts for SSH access.
 > SSH uses passwords stored in /etc/passwd
 ### Enable SSH
 Enable SSH access on the LAN interface.
