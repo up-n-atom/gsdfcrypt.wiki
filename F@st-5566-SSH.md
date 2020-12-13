@@ -39,9 +39,9 @@ To keep SSH enabled and also the generated settings, one needs to exploit the re
 
 ### Copy
 Copy all the required files from the read-only fs over to the overlay fs.
-```
-cp /opt/squashfs/etc/start-cfg.xml* /opt/filesystem1/rootfs/etc/
-cp /opt/squashfs/etc/init.d/check_restore_default /opt/filesystem1/rootfs/etc/init.d/
+```console
+root@mynetwork:~# cp /opt/squashfs/etc/start-cfg.xml* /opt/filesystem1/rootfs/etc/
+root@mynetwork:~# cp /opt/squashfs/etc/init.d/check_restore_default /opt/filesystem1/rootfs/etc/init.d/
 ```
 ### Modify
 Re-enable SSH for _root_ and _admin_ user accounts in `/opt/filesystem1/rootfs/etc/start-cfg.xml`
@@ -83,29 +83,29 @@ Prevent `/opt/filesystem1/rootfs/etc/init.d/check_restore_default` from removing
 ```
 ### Dump PP
 It's imperative to retrieve the root password prior to [factory reset](#factory-reset) from the **p**ermanent **p**arameters. It's stored as clear-text under `VENDOR_INFO1`.
-```
-get_pp all
+```console
+root@mynetwork:~# get_pp all
 ```
 Optionally, modify the root password.
-```
-get_pp all > /tmp/pp
-vi /tmp/pp
-/bin/write_pp.sh /tmp/pp
+```console
+root@mynetwork:~# get_pp all > /tmp/pp
+root@mynetwork:~# vi /tmp/pp
+root@mynetwork:~# write_pp.sh /tmp/pp
 ```
 ### Factory Reset
 > It's recommended to use the web UI
-```
-xmo-client -x restore-partial
+```console
+root@mynetwork:~# xmo-client -x restore-partial
 ```
 or
-```
-touch /opt/conf/conf_erased
+```console
+root@mynetwork:~# touch /opt/conf/conf_erased
 ```
 ## Backup Gen Config
-```
+```shell
 scp root@192.168.2.1:/opt/conf/backup-cfg.xml.stable ~/
 ```
 ### Create restore config
-```
+```shell
 gsdfcrypt -c -p <adminpassword> ~/backup-cfg.xml.stable ~/backup-cfg.cfg
 ```
