@@ -3,7 +3,7 @@
 > Prior to performing any of the following instructions, back-up your config.
 
 ## Files
-* [bellyflop.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.xml) maintains the mods necessary to enable _admin_ and _root_ SSH access; Passwords are kept to their defaults: `admin` and `acs`.
+* [bellyflop.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.xml) maintains the mods necessary to enable _admin_ and _root_ SSH access.
 * [bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg) is the encoded and compressed version of [bellyflop.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.xml) for the purpose of config restoration via the F@st 5566 web UI.
 
 ## Config Mods
