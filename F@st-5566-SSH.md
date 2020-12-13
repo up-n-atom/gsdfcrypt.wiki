@@ -81,7 +81,7 @@ Prevent `/opt/filesystem1/rootfs/etc/init.d/check_restore_default` from removing
  # to be used by mgmt-smu and removed
                   touch /opt/filesystem1/rstdone
 ```
-### Dump **P**ermanent **P**arameters
+### Dump PP
 It's imperative to retrieve the root password prior to [factory reset](#factory-reset) from the **p**ermanent **p**arameters. It's stored as clear-text under `VENDOR_INFO1`.
 ```
 get_pp all
