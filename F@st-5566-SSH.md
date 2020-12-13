@@ -28,8 +28,8 @@ Using the web UI, restore the config with [bellyflop.cfg](https://github.com/up-
 
 ## SSH
 > SSH will use the root password stored in /etc/passwd for 1st access.
-```shell
-sshpass -p 'root' ssh root@192.168.2.1
+```console
+upnatom@belfast:~$ sshpass -p 'root' ssh root@192.168.2.1
 ```
 
 ## Permanent SSH
@@ -102,10 +102,10 @@ or
 root@mynetwork:~# touch /opt/conf/conf_erased
 ```
 ## Backup Gen Config
-```shell
-scp root@192.168.2.1:/opt/conf/backup-cfg.xml.stable ~/
+```console
+upnatom@belfast:~$ scp root@192.168.2.1:/opt/conf/backup-cfg.xml.stable ~/
 ```
 ### Create restore config
-```shell
-gsdfcrypt -c -p <adminpassword> ~/backup-cfg.xml.stable ~/backup-cfg.cfg
+```console
+upnatom@belfast:~$ gsdfcrypt -c -p <adminpassword> ~/backup-cfg.xml.stable ~/backup-cfg.cfg
 ```
