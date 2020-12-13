@@ -33,9 +33,9 @@ sshpass -p 'root' ssh root@192.168.2.1
 ```
 
 ## Permanent SSH
-[bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg) exploits the _start_ config or `/opt/squashfs/etc/start-cfg.xml` to gain SSH access via restore, and in doing so, overwrites vital config options generated from the **p**ermanent **p**arameters.
+[bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg) exploits the _start_ config or `/opt/squashfs/etc/start-cfg.xml` to gain SSH access via restore, and in doing so, overwrites generated config settings from the **p**ermanent **p**arameters.
 
-To keep SSH enabled but also the generated options, we must exploit the restore script.
+To keep SSH enabled and also the generated settings, one needs to exploit the restore script.
 
 ### Copy
 Copy all the required files from the read-only fs over to the overlay fs.
