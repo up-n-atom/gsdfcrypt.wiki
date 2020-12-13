@@ -48,7 +48,7 @@ Re-enable SSH for _root_ and _admin_ user accounts in `/opt/filesystem1/rootfs/e
 ```diff
 --- /opt/squashfs/etc/start-cfg.xml
 +++ /opt/filesystem1/rootfs/etc/start-cfg.xml
-@@ -7271,7 +7271,7 @@
+@@ -7620,7 +7620,7 @@
                <WiFiRestriction>ACCESS_DISABLE_NO_SECURITY</WiFiRestriction>
                <WANRestriction>ACCESS_DISABLE</WANRestriction>
                <MNGRestriction>ACCESS_DISABLE</MNGRestriction>
@@ -57,7 +57,7 @@ Re-enable SSH for _root_ and _admin_ user accounts in `/opt/filesystem1/rootfs/e
              </RemoteAccess>
              <RemoteAccess uid="2" Service="HTTP">
                <Enabled>true</Enabled>
-@@ -7321,7 +7321,7 @@
+@@ -7670,7 +7670,7 @@
                              <!--<Enabled/>-->
                              <Enabled>true</Enabled>
                              <WiFiRestriction>ACCESS_DISABLE</WiFiRestriction>
@@ -71,10 +71,10 @@ Prevent `/opt/filesystem1/rootfs/etc/init.d/check_restore_default` from removing
 ```diff
 --- /opt/squashfs/etc/init.d/check_restore_default
 +++ /opt/filesystem1/rootfs/etc/init.d/check_restore_default
-@@ -18,7 +18,7 @@
-
+@@ -19,7 +19,7 @@
         if [ -f $SYSCONF_DIR/conf_erased ]; then
-         rm -fr $SYSCONF_DIR/* 2> /dev/null
+         cp $SYSCONF_DIR/scratchpad /opt/data/scratchpad
+        rm -fr $SYSCONF_DIR/* 2> /dev/null
 -        find /opt/filesystem2/rootfs -type f | xargs rm -f
 +        find /opt/filesystem2/rootfs -type f | grep -vF "/etc/start-cfg.xml" | xargs rm -f
          find /opt/filesystem2/rootfs -type l | xargs rm -f
@@ -82,7 +82,7 @@ Prevent `/opt/filesystem1/rootfs/etc/init.d/check_restore_default` from removing
                   touch /opt/filesystem1/rstdone
 ```
 ```console
-root@mynetwork:~# sed -i '21s#|#| grep -vF "/etc/start-cfg.xml" |#' /opt/filesystem1/rootfs/etc/init.d/check_restore_default
+root@mynetwork:~# sed -i '22s#|#| grep -vF "/etc/start-cfg.xml" |#' /opt/filesystem1/rootfs/etc/init.d/check_restore_default
 ```
 ### Dump PP
 It's imperative to retrieve the root password prior to [factory reset](#factory-reset) from the **p**ermanent **p**arameters. It's stored as clear-text under `VENDOR_INFO1`.
