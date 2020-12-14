@@ -31,7 +31,6 @@ Using the web UI, restore the config with [bellyflop.cfg](https://github.com/up-
 ```console
 upnatom@belfast:~$ sshpass -p 'root' ssh root@192.168.2.1
 ```
-
 ## Permanent SSH
 [bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg) exploits the _start_ config or `/opt/squashfs/etc/start-cfg.xml` to gain SSH access via restore, and in doing so, overwrites the generated settings from the **p**ermanent **p**arameters.
 
@@ -100,6 +99,10 @@ root@mynetwork:~# rm -f /tmp/pp
 > Use the web UI
 ```console
 root@mynetwork:~# xmo-client -x restore-partial
+```
+### Verify SSH
+```console
+upnatom@belfast:~$ sshpass -p 'pp_root_password_here' ssh root@192.168.2.1
 ```
 ## Backup Gen Config
 ```console
