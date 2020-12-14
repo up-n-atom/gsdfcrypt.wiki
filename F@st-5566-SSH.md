@@ -44,6 +44,7 @@ root@mynetwork:~# cp /opt/squashfs/etc/init.d/check_restore_default /opt/filesys
 ```
 ### Modify
 > Use vi
+
 Re-enable SSH for _root_ and _admin_ user accounts in `/opt/filesystem1/rootfs/etc/start-cfg.xml`
 ```diff
 --- /opt/squashfs/etc/start-cfg.xml
