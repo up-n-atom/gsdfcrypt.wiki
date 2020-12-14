@@ -43,6 +43,7 @@ root@mynetwork:~# cp /opt/squashfs/etc/start-cfg.xml* /opt/filesystem1/rootfs/et
 root@mynetwork:~# cp /opt/squashfs/etc/init.d/check_restore_default /opt/filesystem1/rootfs/etc/init.d/
 ```
 ### Modify
+> Use vi
 Re-enable SSH for _root_ and _admin_ user accounts in `/opt/filesystem1/rootfs/etc/start-cfg.xml`
 ```diff
 --- /opt/squashfs/etc/start-cfg.xml
@@ -80,6 +81,7 @@ Prevent `/opt/filesystem1/rootfs/etc/init.d/check_restore_default` from removing
  # to be used by mgmt-smu and removed
                   touch /opt/filesystem1/rstdone
 ```
+> A sample script to-do the edit to check_restore_default
 ```console
 root@mynetwork:~# sed -i '22s#|#| grep -vF "/etc/start-cfg.xml" |#' /opt/filesystem1/rootfs/etc/init.d/check_restore_default
 ```
