@@ -46,6 +46,7 @@ Copy all the required files from the read-only fs over to the overlay fs.
 root@mynetwork:~# cp /opt/squashfs/etc/start-cfg.xml* /opt/filesystem1/rootfs/etc/
 root@mynetwork:~# cp /opt/squashfs/etc/init.d/check_restore_default /opt/filesystem1/rootfs/etc/init.d/
 ```
+
 ### Modify
 > Use vi
 
@@ -72,13 +73,8 @@ Re-enable SSH for _root_ and _admin_ user accounts in `/opt/filesystem1/rootfs/e
                <MNGRestriction>ACCESS_DISABLE</MNGRestriction>
                             </RemoteAccess>
 ```
+
 Prevent `/opt/filesystem1/rootfs/etc/init.d/check_restore_default` from removing `/opt/filesystem1/rootfs/etc/start-cfg.xml*` files
-
-> A sample command to edit /opt/filesystem1/rootfs/etc/init.d/check_restore_default - firmware specific line number
-
-```console
-root@mynetwork:~# sed -i '22s#|#| grep -vF "/etc/start-cfg.xml" |#' /opt/filesystem1/rootfs/etc/init.d/check_restore_default
-```
 
 ```diff
 --- /opt/squashfs/etc/init.d/check_restore_default
