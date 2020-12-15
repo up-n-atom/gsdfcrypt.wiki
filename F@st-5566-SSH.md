@@ -70,7 +70,7 @@ Re-enable SSH for _root_ and _admin_ user accounts in `/opt/filesystem1/rootfs/e
 ```
 Prevent `/opt/filesystem1/rootfs/etc/init.d/check_restore_default` from removing `/opt/filesystem1/rootfs/etc/start-cfg.xml*` files
 
-> A sample script to edit /opt/filesystem1/rootfs/etc/init.d/check_restore_default
+> A sample command to edit /opt/filesystem1/rootfs/etc/init.d/check_restore_default
 
 ```console
 root@mynetwork:~# sed -i '22s#|#| grep -vF "/etc/start-cfg.xml" |#' /opt/filesystem1/rootfs/etc/init.d/check_restore_default
