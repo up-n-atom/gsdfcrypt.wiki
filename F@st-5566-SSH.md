@@ -103,7 +103,7 @@ root@mynetwork:~# write_pp.sh /tmp/pp
 root@mynetwork:~# rm -f /tmp/pp
 ```
 ### Factory Reset
-> Use the web UI
+> Use the web UI when possible or
 ```console
 root@mynetwork:~# xmo-client -x restore-partial
 ```
