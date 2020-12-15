@@ -7,6 +7,8 @@
 * [bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg) is the compressed and encoded version of [bellyflop.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.xml) for the purpose of config restoration via the F@st 5566 web UI.
 
 ## Config Mods
+> Already applied to [bellyflop.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.xml) and [bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg)
+
 The F@st 5566 start config requires a single mod to the _root_ and/or _admin_ user accounts for SSH access.
 ### Enable SSH
 Enable SSH access on the LAN interface.
