@@ -79,7 +79,7 @@ upnatom@belfast:~$ vi /opt/filesystem1/rootfs/etc/start-cfg.xml
                             </RemoteAccess>
 ```
 
-Prevent `/opt/filesystem1/rootfs/etc/init.d/check_restore_default` from removing `/opt/filesystem1/rootfs/etc/start-cfg.xml*` files
+Prevent `/opt/filesystem1/rootfs/etc/init.d/check_restore_default` from removing `/opt/filesystem1/rootfs/etc/start-cfg.xml`
 
 ```console
 upnatom@belfast:~$ vi /opt/filesystem1/rootfs/etc/init.d/check_restore_default
