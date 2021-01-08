@@ -118,7 +118,7 @@ root@mynetwork:~# xmo-client -x restore-partial
 ```
 ### Verify SSH
 ```console
-upnatom@belfast:~$ sshpass -p 'pp_root_password_here' ssh root@192.168.2.1
+upnatom@belfast:~$ sshpass -p 'pp_root_password' ssh root@192.168.2.1
 ```
 ## Backup Gen Config
 ```console
