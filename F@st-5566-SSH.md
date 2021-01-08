@@ -51,6 +51,11 @@ root@mynetwork:~# cp /opt/squashfs/etc/init.d/check_restore_default /opt/filesys
 > Use vi
 
 Re-enable SSH for _root_ and _admin_ user accounts in `/opt/filesystem1/rootfs/etc/start-cfg.xml`
+
+```console
+upnatom@belfast:~$ vi /opt/filesystem1/rootfs/etc/start-cfg.xml
+```
+
 ```diff
 --- /opt/squashfs/etc/start-cfg.xml
 +++ /opt/filesystem1/rootfs/etc/start-cfg.xml
@@ -75,6 +80,10 @@ Re-enable SSH for _root_ and _admin_ user accounts in `/opt/filesystem1/rootfs/e
 ```
 
 Prevent `/opt/filesystem1/rootfs/etc/init.d/check_restore_default` from removing `/opt/filesystem1/rootfs/etc/start-cfg.xml*` files
+
+```console
+upnatom@belfast:~$ vi /opt/filesystem1/rootfs/etc/init.d/check_restore_default
+```
 
 ```diff
 --- /opt/squashfs/etc/init.d/check_restore_default
