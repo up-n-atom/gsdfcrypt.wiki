@@ -43,7 +43,7 @@ To keep SSH enabled and also the generated settings, one needs to exploit the re
 ### Copy
 Copy all the required files from the read-only fs over to the overlay fs.
 ```console
-root@mynetwork:~# cp /opt/squashfs/etc/start-cfg.xml* /opt/filesystem1/rootfs/etc/
+root@mynetwork:~# cp /opt/squashfs/etc/start-cfg.xml /opt/filesystem1/rootfs/etc/
 root@mynetwork:~# cp /opt/squashfs/etc/init.d/check_restore_default /opt/filesystem1/rootfs/etc/init.d/
 ```
 
