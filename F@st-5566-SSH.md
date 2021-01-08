@@ -130,5 +130,5 @@ upnatom@belfast:~$ scp root@192.168.2.1:/opt/conf/backup-cfg.xml.stable ~/
 upnatom@belfast:~$ gsdfcrypt -c -p admin ~/backup-cfg.xml.stable ~/backup-cfg.cfg
 ```
 
-## Initialize TR-069
+## Trigger TR-069
 Navigate your ISP walled garden eg. https://wgp.bell.ca
