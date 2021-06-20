@@ -1,1 +1,1 @@
-Welcome to the gsdfcrypt wiki!
+* [F@st 5566 SSH](https://github.com/up-n-atom/gsdfcrypt/wiki/F@st-5566-SSH)
