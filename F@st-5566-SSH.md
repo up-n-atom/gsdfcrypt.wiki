@@ -127,7 +127,7 @@ upnatom@belfast:~$ scp root@192.168.2.1:/opt/conf/backup-cfg.xml.stable ~/
 ### Create restore config
 > https://github.com/up-n-atom/gsdfcrypt/releases/tag/v1.0
 ```console
-upnatom@belfast:~$ gsdfcrypt -c -p admin ~/backup-cfg.xml.stable ~/backup-cfg.cfg
+upnatom@belfast:~$ gsdfcrypt -c -k 128 -p admin ~/backup-cfg.xml.stable ~/backup-cfg.cfg
 ```
 
 ## Trigger TR-069
