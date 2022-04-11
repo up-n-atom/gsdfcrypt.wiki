@@ -3,11 +3,11 @@
 > Prior to performing any of the following instructions, back-up your config.
 
 ## Files
-* [bellyflop.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.xml) maintains the mods necessary to enable _admin_ and _root_ SSH access.
-* [bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg) is the compressed and encoded version of [bellyflop.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.xml) for the purpose of config restoration via the F@st 5566 web UI.
+* [bellyflop3k.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop3k.xml) maintains the mods necessary to enable _admin_ and _root_ SSH access.
+* [bellyflop3k.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop3k.cfg) is the compressed and encoded version of [bellyflop3k.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop3k.xml) for the purpose of config restoration via the F@st 5566 web UI.
 
 ## Config Mods
-> Already applied to [bellyflop.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.xml) and [bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg)
+> Already applied to [bellyflop3k.xml](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop3k.xml) and [bellyflop3k.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop3k.cfg)
 
 The F@st 5566 start config requires a single mod to the _root_ and/or _admin_ user accounts for SSH access.
 ### Enable SSH
@@ -28,7 +28,7 @@ Enable SSH access on the LAN interface.
 ## Restore Config
 > Use web UI
 
-Restore using [bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg); When asked for a password, enter: `admin`.
+Restore using [bellyflop3k.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop3k.cfg); When asked for a password, enter: `admin`.
 
 ## SSH
 > SSH will use the root password stored in /etc/passwd for 1st access ie. root
@@ -36,7 +36,7 @@ Restore using [bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/ex
 upnatom@belfast:~$ sshpass -p 'root' ssh root@192.168.2.1
 ```
 ## Semi-Permanent SSH
-[bellyflop.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop.cfg) exploits the _start_ config or `/opt/squashfs/etc/start-cfg.xml` to gain SSH access via restore, and in doing so, overwrites the generated settings retrieved from the **p**ermanent **p**arameters.
+[bellyflop3k.cfg](https://github.com/up-n-atom/gsdfcrypt/raw/main/example/bellyflop3k.cfg) exploits the _start_ config or `/opt/squashfs/etc/start-cfg.xml` to gain SSH access via restore, and in doing so, overwrites the generated settings retrieved from the **p**ermanent **p**arameters.
 
 To keep SSH enabled and also the generated settings, one needs to exploit the restore script.
 
