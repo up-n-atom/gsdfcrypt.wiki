@@ -50,7 +50,7 @@ root@mynetwork:~# cp /opt/squashfs/etc/init.d/check_restore_default /opt/filesys
 ### Modify
 > Use vi
 
-Re-enable SSH for _root_ and _admin_ user accounts in `/opt/filesystem1/rootfs/etc/start-cfg.xml`
+Re-enable SSH for both _root_ and _admin_ user accounts in `/opt/filesystem1/rootfs/etc/start-cfg.xml`
 
 ```console
 upnatom@belfast:~$ vi /opt/filesystem1/rootfs/etc/start-cfg.xml
@@ -100,11 +100,11 @@ upnatom@belfast:~$ vi /opt/filesystem1/rootfs/etc/init.d/check_restore_default
 ```
 
 ### Dump PP
-It's imperative to retrieve the root password prior to [factory reset](#factory-reset) from the **p**ermanent **p**arameters. It's stored as clear-text under `VENDOR_INFO1`.
+It's imperative to retrieve the root password prior to a [factory reset](#factory-reset) from the **p**ermanent **p**arameters; It's stored as clear-text under `VENDOR_INFO1`.
 ```console
 root@mynetwork:~# get_pp all
 ```
-Optionally, modify the root password eg. root
+Optionally, modify the root password, eg. root
 > Not Recommended
 ```console
 root@mynetwork:~# get_pp all | sed "/VENDOR_INFO1=/c\VENDOR_INFO1=root" > /tmp/pp
@@ -112,7 +112,7 @@ root@mynetwork:~# write_pp.sh /tmp/pp
 root@mynetwork:~# rm -f /tmp/pp
 ```
 ### Factory Reset
-> Use the web UI when possible or
+> Use the web UI whenever possible, or...
 ```console
 root@mynetwork:~# xmo-client -x restore-partial
 ```
@@ -131,4 +131,4 @@ upnatom@belfast:~$ gsdfcrypt -c -k 128 -p admin ~/backup-cfg.xml.stable ~/backup
 ```
 
 ## Trigger TR-069
-Navigate your ISP walled garden
+Navigate your ISP walled garden.
